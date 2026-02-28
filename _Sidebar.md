@@ -6,6 +6,7 @@
 
 ### Features
 - [[Clipboard]]
+- [[App Update]]
 
 ---
 

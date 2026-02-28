@@ -21,6 +21,7 @@ commonMain.dependencies {
 | Feature | Description |
 |---------|-------------|
 | [[Clipboard]] | Copy, paste, check & clear clipboard |
+| [[App Update]] | In-app update checking & store redirect |
 
 ## Platform Support
 
@@ -43,6 +44,7 @@ commonMain.dependencies {
 
 ### Features
 - [[Clipboard]] - Cross-platform clipboard operations
+- [[App Update]] - In-app update checking & store redirect
 
 ### Development
 - [[Development Guide]] - Setup, testing, and debugging
