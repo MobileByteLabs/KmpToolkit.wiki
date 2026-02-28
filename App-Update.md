@@ -122,17 +122,239 @@ sealed class UpdateResult {
 ```kotlin
 data class AppUpdateConfig(
     val packageName: String? = null,        // Android package name
-    val appStoreId: String? = null,         // iOS App Store ID
+    val iosAppStoreId: String? = null,      // iOS App Store ID
+    val macosAppStoreId: String? = null,    // macOS App Store ID (if different)
     val customVersionCheckUrl: String? = null,  // Custom version endpoint
-    val countryCode: String = "us"          // App Store country
+    val countryCode: String = "us",         // App Store country
+    val versionResolver: VersionResolver? = null,  // Custom version resolver (v0.5.0+)
+    // Platform toggles
+    val androidEnabled: Boolean = true,
+    val iosEnabled: Boolean = true,
+    val macosEnabled: Boolean = true,
+    val jvmEnabled: Boolean = true,
+    val linuxEnabled: Boolean = true,
+    val windowsEnabled: Boolean = true,
+    val tvosEnabled: Boolean = false,
+    val watchosEnabled: Boolean = false,
+    // Platform-specific store URLs
+    val windowsStoreUrl: String? = null,    // Microsoft Store URL
+    val linuxStoreUrl: String? = null,      // Flathub/Snap Store URL
+    val jvmDownloadUrl: String? = null      // Direct download URL
 )
+```
 
-// Using builder
+#### Platform-Specific Builder Methods (v0.5.0+)
+
+The builder provides clean platform-specific configuration:
+
+```kotlin
+// Android configuration
 val config = AppUpdateConfig.builder()
-    .packageName("com.example.app")
-    .appStoreId("123456789")
-    .countryCode("us")
+    .android(packageName = "com.example.app")
     .build()
+
+// iOS configuration
+val config = AppUpdateConfig.builder()
+    .ios(appStoreId = "123456789", countryCode = "us")
+    .build()
+
+// macOS configuration
+val config = AppUpdateConfig.builder()
+    .macos(appStoreId = "987654321")
+    .build()
+
+// JVM Desktop with GitHub releases
+val config = AppUpdateConfig.builder()
+    .jvm(downloadUrl = "https://example.com/app.jar")
+    .github(owner = "myorg", repo = "myapp")
+    .build()
+
+// Linux with Flathub
+val config = AppUpdateConfig.builder()
+    .linux(storeUrl = "https://flathub.org/apps/com.example.app")
+    .github(owner = "myorg", repo = "myapp")
+    .build()
+
+// Windows with Microsoft Store
+val config = AppUpdateConfig.builder()
+    .windows(storeUrl = "ms-windows-store://pdp/?ProductId=XXXXX")
+    .github(owner = "myorg", repo = "myapp")
+    .build()
+
+// Combined multi-platform
+val config = AppUpdateConfig.builder()
+    .android(packageName = "com.example.app")
+    .ios(appStoreId = "123456789")
+    .macos(appStoreId = "987654321")
+    .jvm(downloadUrl = "https://example.com/app.jar")
+    .github(owner = "myorg", repo = "myapp")
+    .build()
+```
+
+#### Disabling Platforms
+
+```kotlin
+// Disable specific platforms
+val config = AppUpdateConfig.builder()
+    .android(packageName = "com.example.app")
+    .ios(appStoreId = "123456789")
+    .disableJvm()
+    .disableLinux()
+    .disableWindows()
+    .build()
+```
+
+#### Platform Behavior Matrix
+
+| Platform | Required Config | Default | Behavior when Disabled |
+|----------|-----------------|---------|------------------------|
+| Android | None (auto-detects) | Enabled | Returns `NotSupported` |
+| iOS | None (uses bundle ID) | Enabled | Returns `NotSupported` |
+| macOS | None (uses bundle ID) | Enabled | Returns `NotSupported` |
+| JVM | `versionResolver` or `customVersionCheckUrl` | Enabled | Returns `NotSupported` |
+| Linux | `versionResolver` or `customVersionCheckUrl` | Enabled | Returns `NotSupported` |
+| Windows | `versionResolver` or `customVersionCheckUrl` | Enabled | Returns `NotSupported` |
+| tvOS | None | Disabled | Returns `NotSupported` |
+| watchOS | None | Disabled | Returns `NotSupported` |
+
+## Version Resolvers (v0.5.0+)
+
+Version resolvers provide a clean, extensible way to check for updates from any backend. Built-in resolvers are provided for GitHub Releases and Supabase, or you can implement your own.
+
+### VersionResolver Interface
+
+```kotlin
+interface VersionResolver {
+    suspend fun resolve(): VersionInfo
+}
+
+data class VersionInfo(
+    val version: String,
+    val updateType: UpdateType = UpdateType.FLEXIBLE,
+    val releaseNotes: String? = null,
+    val downloadUrl: String? = null,
+    val storeUrl: String? = null,
+    val metadata: Map<String, String> = emptyMap()
+)
+```
+
+### GitHub Releases Resolver
+
+Fetches version information from GitHub Releases API. Perfect for open-source projects or apps distributed via GitHub.
+
+```kotlin
+val config = AppUpdateConfig.builder()
+    .github(
+        owner = "myorg",
+        repo = "myapp",
+        token = null,  // Optional: for private repos
+        includePreRelease = false
+    )
+    .build()
+
+val result = AppUpdate.checkForUpdate(config)
+```
+
+**How it works:**
+- Fetches latest release from `api.github.com/repos/{owner}/{repo}/releases/latest`
+- Parses `tag_name` as version (strips 'v' prefix)
+- Uses release `body` as release notes
+- Auto-detects platform-specific download assets (`.exe`, `.dmg`, `.AppImage`, etc.)
+
+### Supabase Resolver
+
+Fetches version information from a Supabase table. Great for backend-controlled version management.
+
+```kotlin
+val config = AppUpdateConfig.builder()
+    .supabase(
+        projectUrl = "https://your-project.supabase.co",
+        anonKey = "your-anon-key",
+        tableName = "app_versions"  // default
+    )
+    .build()
+
+val result = AppUpdate.checkForUpdate(config)
+```
+
+**Required Supabase Table Schema:**
+
+```sql
+CREATE TABLE app_versions (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    platform TEXT NOT NULL,           -- 'android', 'ios', 'macos', 'jvm', 'linux', 'windows'
+    version TEXT NOT NULL,            -- '1.2.3'
+    update_type TEXT DEFAULT 'FLEXIBLE',  -- 'FLEXIBLE' or 'IMMEDIATE'
+    release_notes TEXT,
+    download_url TEXT,
+    store_url TEXT,
+    is_active BOOLEAN DEFAULT true,
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Enable Row Level Security
+ALTER TABLE app_versions ENABLE ROW LEVEL SECURITY;
+
+-- Public read access
+CREATE POLICY "Public read access" ON app_versions
+    FOR SELECT USING (is_active = true);
+
+-- Insert sample data
+INSERT INTO app_versions (platform, version, update_type, release_notes)
+VALUES
+    ('android', '1.2.0', 'FLEXIBLE', 'Bug fixes and improvements'),
+    ('ios', '1.2.0', 'FLEXIBLE', 'Bug fixes and improvements'),
+    ('jvm', '1.2.0', 'FLEXIBLE', 'Bug fixes and improvements');
+```
+
+### Custom Resolver
+
+Implement `VersionResolver` for any backend:
+
+```kotlin
+class MyCustomResolver(
+    private val apiUrl: String,
+    private val apiKey: String
+) : VersionResolver {
+    override suspend fun resolve(): VersionInfo {
+        // Your HTTP call here
+        val response = httpClient.get(apiUrl) {
+            header("Authorization", "Bearer $apiKey")
+        }
+
+        // Parse response and return VersionInfo
+        return VersionInfo(
+            version = response.version,
+            updateType = UpdateType.valueOf(response.updateType),
+            releaseNotes = response.releaseNotes,
+            downloadUrl = response.downloadUrl
+        )
+    }
+}
+
+// Use custom resolver
+val config = AppUpdateConfig.builder()
+    .versionResolver(MyCustomResolver("https://api.example.com/version", "key"))
+    .build()
+```
+
+### Firebase Remote Config Resolver Example
+
+```kotlin
+class FirebaseResolver : VersionResolver {
+    override suspend fun resolve(): VersionInfo {
+        val remoteConfig = Firebase.remoteConfig
+        remoteConfig.fetchAndActivate()
+
+        return VersionInfo(
+            version = remoteConfig.getString("latest_version"),
+            updateType = UpdateType.valueOf(
+                remoteConfig.getString("update_type").uppercase()
+            ),
+            releaseNotes = remoteConfig.getString("release_notes")
+        )
+    }
+}
 ```
 
 ## Platform Support
@@ -142,9 +364,9 @@ val config = AppUpdateConfig.builder()
 | Android | ✅ | ✅ | ✅ | Google Play In-App Updates API |
 | iOS | ✅ | ✅ | ✅ | iTunes Lookup API + App Store |
 | macOS | ✅ | ✅ | ✅ | iTunes Lookup API + Mac App Store |
-| JVM | ✅ | ✅ | ✅ | Custom endpoint required |
-| Linux | ❌ | ❌ | ❌ | Use JVM target instead |
-| Windows | ❌ | ❌ | ❌ | Use JVM target instead |
+| JVM | ✅ | ✅ | ✅ | GitHub/Supabase/Custom resolver |
+| Linux | ✅ | ❌ | ✅ | GitHub/Supabase resolver + Flathub |
+| Windows | ✅ | ❌ | ✅ | GitHub/Supabase resolver + MS Store |
 | tvOS | ❌ | ❌ | ❌ | Automatic via App Store |
 | watchOS | ❌ | ❌ | ❌ | Automatic via paired iPhone |
 | JS | ❌ | ❌ | ❌ | Use service workers |
@@ -188,10 +410,25 @@ val result = AppUpdate.checkForUpdate(config)
 
 ### JVM Desktop
 
-JVM requires a custom version check endpoint.
+JVM desktop apps can use version resolvers for update checking.
 
 ```kotlin
-// Configure custom endpoint
+// Using GitHub Releases (recommended for open-source)
+val config = AppUpdateConfig.builder()
+    .jvm(downloadUrl = "https://example.com/app.jar")
+    .github(owner = "myorg", repo = "myapp")
+    .build()
+
+// Using Supabase (recommended for commercial apps)
+val config = AppUpdateConfig.builder()
+    .jvm(downloadUrl = "https://example.com/app.jar")
+    .supabase(
+        projectUrl = "https://your-project.supabase.co",
+        anonKey = "your-anon-key"
+    )
+    .build()
+
+// Using custom version endpoint (legacy)
 val config = AppUpdateConfig.builder()
     .customVersionCheckUrl("https://api.example.com/version")
     .build()
@@ -199,7 +436,7 @@ val config = AppUpdateConfig.builder()
 val result = AppUpdate.checkForUpdate(config)
 ```
 
-**Expected JSON response format:**
+**Custom endpoint JSON format (legacy):**
 
 ```json
 {
@@ -208,6 +445,36 @@ val result = AppUpdate.checkForUpdate(config)
   "releaseNotes": "Bug fixes and improvements",
   "downloadUrl": "https://example.com/download"
 }
+```
+
+### Linux Desktop
+
+Linux apps can use GitHub or Supabase resolvers with Flathub/Snap Store URLs.
+
+```kotlin
+val config = AppUpdateConfig.builder()
+    .linux(storeUrl = "https://flathub.org/apps/com.example.app")
+    .github(owner = "myorg", repo = "myapp")
+    .build()
+
+val result = AppUpdate.checkForUpdate(config)
+// Opens Flathub when user chooses to update
+AppUpdate.openStoreForUpdate(config)
+```
+
+### Windows Desktop
+
+Windows apps can use GitHub or Supabase resolvers with Microsoft Store URLs.
+
+```kotlin
+val config = AppUpdateConfig.builder()
+    .windows(storeUrl = "ms-windows-store://pdp/?ProductId=XXXXX")
+    .github(owner = "myorg", repo = "myapp")
+    .build()
+
+val result = AppUpdate.checkForUpdate(config)
+// Opens Microsoft Store when user chooses to update
+AppUpdate.openStoreForUpdate(config)
 ```
 
 ## Usage Examples
@@ -329,6 +596,19 @@ if (result.isUpdateAvailable) {
 - Verify `customVersionCheckUrl` is accessible
 - Check JSON response format matches expected schema
 - Ensure HTTPS is properly configured
+
+### GitHub Resolver: Rate Limit
+
+- GitHub API has rate limits (60 requests/hour for unauthenticated)
+- Provide a `token` for higher limits (5000 requests/hour)
+- Consider caching results in your app
+
+### Supabase Resolver: Query Failed
+
+- Verify `projectUrl` and `anonKey` are correct
+- Check that the `app_versions` table exists
+- Ensure Row Level Security allows read access
+- Verify the `platform` column matches expected values
 
 ## See Also
 
