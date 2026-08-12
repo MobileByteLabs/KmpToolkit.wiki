@@ -1,6 +1,6 @@
 ---
 title: "Observability cookbook"
-description: "Recipes for wiring Firebase Crashlytics + Analytics + Performance and Supabase telemetry — cmp-observe + cmp-observe-koin + cmp-firebase-analytics."
+description: "Recipes for wiring Firebase Crashlytics + Analytics + Performance and Supabase telemetry — cmp-observe + cmp-observe-koin + cmp-firebase."
 ---
 
 # Observability cookbook
@@ -18,4 +18,4 @@ attribution, per-consumer Analytics health, and Supabase event ingest setup.
 
 - [cmp-observe](https://github.com/MobileByteLabs/KmpToolkit/wiki/cmp-observe)
 - [cmp-observe-koin](https://github.com/MobileByteLabs/KmpToolkit/wiki/cmp-observe-koin)
-- [cmp-firebase-analytics](https://github.com/MobileByteLabs/KmpToolkit/wiki/cmp-firebase-analytics)
+- [cmp-firebase](https://github.com/MobileByteLabs/KmpToolkit/wiki/cmp-firebase)

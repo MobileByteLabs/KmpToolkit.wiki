@@ -34,10 +34,12 @@
 - [Share Text](https://github.com/MobileByteLabs/KmpToolkit/wiki/share-text)
 - [Wifi Vs Cellular](https://github.com/MobileByteLabs/KmpToolkit/wiki/wifi-vs-cellular)
 
-**Firebase Analytics**
-- [Claude Ai Setup](https://github.com/MobileByteLabs/KmpToolkit/wiki/firebase-analytics-CLAUDE_AI_SETUP)
-- [Readme](https://github.com/MobileByteLabs/KmpToolkit/wiki/firebase-analytics-README)
-- [Setup](https://github.com/MobileByteLabs/KmpToolkit/wiki/firebase-analytics-SETUP)
+**Firebase**
+- [Analytics](https://github.com/MobileByteLabs/KmpToolkit/wiki/ANALYTICS)
+- [Analytics Development](https://github.com/MobileByteLabs/KmpToolkit/wiki/ANALYTICS_DEVELOPMENT)
+- [Claude Ai Setup](https://github.com/MobileByteLabs/KmpToolkit/wiki/firebase-CLAUDE_AI_SETUP)
+- [Readme](https://github.com/MobileByteLabs/KmpToolkit/wiki/firebase-README)
+- [Setup](https://github.com/MobileByteLabs/KmpToolkit/wiki/firebase-SETUP)
 
 **In App Update**
 - [Claude Ai Setup](https://github.com/MobileByteLabs/KmpToolkit/wiki/in-app-update-CLAUDE_AI_SETUP)
@@ -58,7 +60,7 @@
 - [Cmp Bubble](https://github.com/MobileByteLabs/KmpToolkit/wiki/cmp-bubble)
 - [Cmp Clipboard](https://github.com/MobileByteLabs/KmpToolkit/wiki/cmp-clipboard)
 - [Cmp Deep Link](https://github.com/MobileByteLabs/KmpToolkit/wiki/cmp-deep-link)
-- [Cmp Firebase Analytics](https://github.com/MobileByteLabs/KmpToolkit/wiki/cmp-firebase-analytics)
+- [Cmp Firebase](https://github.com/MobileByteLabs/KmpToolkit/wiki/cmp-firebase)
 - [Cmp In App Update](https://github.com/MobileByteLabs/KmpToolkit/wiki/cmp-in-app-update)
 - [Cmp Intent Launcher](https://github.com/MobileByteLabs/KmpToolkit/wiki/cmp-intent-launcher)
 - [Cmp Intent Launcher Compose](https://github.com/MobileByteLabs/KmpToolkit/wiki/cmp-intent-launcher-compose)
@@ -95,6 +97,9 @@
 - [Claude Ai Setup](https://github.com/MobileByteLabs/KmpToolkit/wiki/share-CLAUDE_AI_SETUP)
 - [Readme](https://github.com/MobileByteLabs/KmpToolkit/wiki/share-README)
 - [Setup](https://github.com/MobileByteLabs/KmpToolkit/wiki/share-SETUP)
+
+**Superpowers**
+- [2026 08 11 Gitlive Firebase 3.0.0 Alpha01 Adoption Design](https://github.com/MobileByteLabs/KmpToolkit/wiki/2026-08-11-gitlive-firebase-3.0.0-alpha01-adoption-design)
 
 **Toast**
 - [Claude Ai Setup](https://github.com/MobileByteLabs/KmpToolkit/wiki/toast-CLAUDE_AI_SETUP)

@@ -1,6 +1,6 @@
-# cmp-firebase-analytics — Manual Setup Guide
+# cmp-firebase — Manual Setup Guide
 
-End-to-end manual integration. For AI-assisted setup, use [`/sync-firebase-analytics`](https://github.com/MobileByteLabs/KmpToolkit/wiki/firebase-analytics-CLAUDE_AI_SETUP).
+End-to-end manual integration. For AI-assisted setup, use [`/sync-firebase-analytics`](https://github.com/MobileByteLabs/KmpToolkit/wiki/firebase-CLAUDE_AI_SETUP).
 
 ---
 
@@ -9,10 +9,10 @@ End-to-end manual integration. For AI-assisted setup, use [`/sync-firebase-analy
 ```toml
 # gradle/libs.versions.toml
 [versions]
-cmp-firebase-analytics = "1.0.0"
+cmp-firebase = "1.0.0"
 
 [libraries]
-cmp-firebase-analytics = { module = "io.github.mobilebytelabs:cmp-firebase-analytics", version.ref = "cmp-firebase-analytics" }
+cmp-firebase = { module = "io.github.mobilebytelabs:cmp-firebase", version.ref = "cmp-firebase" }
 ```
 
 ```kotlin
@@ -102,9 +102,9 @@ GitLive doesn't ship Firebase Analytics on these targets. For event capture, use
 ## 3. Wire DI (Koin)
 
 ```kotlin
-import io.github.mobilebytelabs.kmptoolkit.analytics.AnalyticsHelper
-import io.github.mobilebytelabs.kmptoolkit.analytics.PerformanceTracker
-import io.github.mobilebytelabs.kmptoolkit.analytics.di.AnalyticsModule
+import io.github.mobilebytelabs.kmptoolkit.firebase.analytics.AnalyticsHelper
+import io.github.mobilebytelabs.kmptoolkit.firebase.analytics.PerformanceTracker
+import io.github.mobilebytelabs.kmptoolkit.firebase.analytics.di.AnalyticsModule
 
 val analyticsModule = module {
     single<AnalyticsHelper> {
@@ -129,7 +129,7 @@ startKoin {
 ## 4. Basic Usage
 
 ```kotlin
-import io.github.mobilebytelabs.kmptoolkit.analytics.*
+import io.github.mobilebytelabs.kmptoolkit.firebase.analytics.*
 
 class SettingsViewModel(private val analytics: AnalyticsHelper) {
 
@@ -202,7 +202,7 @@ Firebase constraints (auto-truncated):
 ## 6. Testing
 
 ```kotlin
-import io.github.mobilebytelabs.kmptoolkit.analytics.TestAnalyticsHelper
+import io.github.mobilebytelabs.kmptoolkit.firebase.analytics.TestAnalyticsHelper
 
 @Test fun `clicking save logs button_click event`() {
     val analytics = TestAnalyticsHelper()
@@ -274,9 +274,9 @@ analytics:
 
 ```kotlin
 import com.russhwolf.settings.Settings
-import io.github.mobilebytelabs.kmptoolkit.analytics.AnalyticsHelper
-import io.github.mobilebytelabs.kmptoolkit.analytics.mp.MeasurementProtocolAnalyticsHelper
-import io.github.mobilebytelabs.kmptoolkit.analytics.mp.MpConfig
+import io.github.mobilebytelabs.kmptoolkit.firebase.analytics.AnalyticsHelper
+import io.github.mobilebytelabs.kmptoolkit.firebase.analytics.mp.MeasurementProtocolAnalyticsHelper
+import io.github.mobilebytelabs.kmptoolkit.firebase.analytics.mp.MpConfig
 
 val analyticsModule = module {
     single<AnalyticsHelper> {

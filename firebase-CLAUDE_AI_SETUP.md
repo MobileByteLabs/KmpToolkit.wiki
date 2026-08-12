@@ -1,13 +1,13 @@
-# cmp-firebase-analytics — Claude AI Setup Guide
+# cmp-firebase — Claude AI Setup Guide
 
-`/sync-firebase-analytics` is a verify-gated sync that wires `cmp-firebase-analytics` into a consuming KMP app. Run from anywhere in the project; Claude detects the active project and walks the gates.
+`/sync-firebase-analytics` is a verify-gated sync that wires `cmp-firebase` into a consuming KMP app. Run from anywhere in the project; Claude detects the active project and walks the gates.
 
 ## Quick Commands
 
 ```bash
 /sync-firebase-analytics           # Full sync — Gradle + Firebase config + DI + (optional) MP secret
 /sync-firebase-analytics --check   # Dry run — show status, no writes
-/lib-sync cmp-firebase-analytics   # Same as /sync-firebase-analytics
+/lib-sync cmp-firebase   # Same as /sync-firebase-analytics
 ```
 
 ## What the Skill Does
@@ -18,7 +18,7 @@
         v
 +------------------------------------------------------------+
 |  GATE 1: Gradle Dependency                                 |
-|  Check: cmp-firebase-analytics:VERSION in libs.versions    |
+|  Check: cmp-firebase:VERSION in libs.versions    |
 |  Check: used in commonMain.dependencies                    |
 |  Fix:   Auto-insert correct entries                        |
 |  Result: PASS / FIXED / BLOCKED                            |
@@ -76,7 +76,7 @@
 +======================================================================+
 |  /sync-firebase-analytics — COMPLETE                                  |
 +======================================================================+
-|  GATE 1   Gradle           [OK]  cmp-firebase-analytics:1.0.0        |
+|  GATE 1   Gradle           [OK]  cmp-firebase:1.0.0        |
 |  GATE 2   Firebase config  [OK]  google-services.json + Plist + JS   |
 |  GATE 3   DI wiring        [OK]  AnalyticsHelper bound in Koin       |
 |  GATE 4   PROJECT_CONFIG   [OK]  analytics block present             |
@@ -86,7 +86,7 @@
 |    firebaseMain (11): Android, JVM, iOS x3, macOS x2, tvOS x3, JS    |
 |    nonFirebaseMain (10): N/A — not targeted by this app              |
 +----------------------------------------------------------------------+
-|  Docs: docs/firebase-analytics/SETUP.md                              |
+|  Docs: docs/firebase/SETUP.md                              |
 |  Next: /idea analytics --setup  (framework: enable BigQuery readback)|
 +======================================================================+
 ```
@@ -105,7 +105,7 @@
 # Gate 2 PASS, Gate 3 wires Koin, Gate 4 scaffolds PROJECT_CONFIG, done.
 ```
 
-### Version bump (cmp-firebase-analytics 1.0.0 → 1.1.0)
+### Version bump (cmp-firebase 1.0.0 → 1.1.0)
 
 ```bash
 /sync-firebase-analytics
@@ -213,7 +213,7 @@ The library bakes in **zero defaults** for project-specific config. Every projec
 ### Public types
 
 ```kotlin
-io.github.mobilebytelabs.kmptoolkit.analytics.*
+io.github.mobilebytelabs.kmptoolkit.firebase.analytics.*
 ├── AnalyticsHelper                    interface — logEvent, logScreenView, logError, ...
 ├── AnalyticsEvent / Param             type-safe event + param data classes
 ├── EventTypes / ParamKeys             standard string constants
@@ -226,10 +226,10 @@ io.github.mobilebytelabs.kmptoolkit.analytics.*
 ├── provideAnalyticsHelper()           expect/actual factory (firebaseMain → Firebase, else NoOp)
 └── di.AnalyticsModule.Mode            { Firebase | Stub | NoOp }
 
-io.github.mobilebytelabs.kmptoolkit.analytics.firebase.*
+io.github.mobilebytelabs.kmptoolkit.firebase.analytics.*
 └── FirebaseAnalyticsHelper            firebaseMain only — wraps GitLive
 
-io.github.mobilebytelabs.kmptoolkit.analytics.mp.*
+io.github.mobilebytelabs.kmptoolkit.firebase.analytics.mp.*
 ├── MeasurementProtocolAnalyticsHelper commonMain — for nonFirebase platforms
 ├── MpConfig                           data class(measurementId, apiSecret, endpoint?)
 └── ClientId                           internal — multiplatform-settings backed
@@ -264,6 +264,6 @@ analytics.log(EventTypes.FORM_COMPLETED) {
 
 ## Docs
 
-- [README](https://github.com/MobileByteLabs/KmpToolkit/wiki/firebase-analytics-README) — Module overview
-- [SETUP](https://github.com/MobileByteLabs/KmpToolkit/wiki/firebase-analytics-SETUP) — Manual integration guide
-- [CLAUDE_AI_SETUP](https://github.com/MobileByteLabs/KmpToolkit/wiki/firebase-analytics-CLAUDE_AI_SETUP) — This file
+- [README](https://github.com/MobileByteLabs/KmpToolkit/wiki/firebase-README) — Module overview
+- [SETUP](https://github.com/MobileByteLabs/KmpToolkit/wiki/firebase-SETUP) — Manual integration guide
+- [CLAUDE_AI_SETUP](https://github.com/MobileByteLabs/KmpToolkit/wiki/firebase-CLAUDE_AI_SETUP) — This file

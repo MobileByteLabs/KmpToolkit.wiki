@@ -24,7 +24,7 @@ description: "Cross-platform utilities for Kotlin Multiplatform apps — share s
 |---|---|
 | Inter-app comms | [cmp-share](https://github.com/MobileByteLabs/KmpToolkit/wiki/cmp-share), [cmp-intent-launcher](https://github.com/MobileByteLabs/KmpToolkit/wiki/cmp-intent-launcher), [cmp-app-intents](https://github.com/MobileByteLabs/KmpToolkit/wiki/cmp-app-intents), [cmp-open-url](https://github.com/MobileByteLabs/KmpToolkit/wiki/cmp-open-url), [cmp-deep-link](https://github.com/MobileByteLabs/KmpToolkit/wiki/cmp-deep-link) |
 | Network | [cmp-network-monitor](https://github.com/MobileByteLabs/KmpToolkit/wiki/cmp-network-monitor) |
-| Observability | [cmp-observe](https://github.com/MobileByteLabs/KmpToolkit/wiki/cmp-observe), [cmp-observe-koin](https://github.com/MobileByteLabs/KmpToolkit/wiki/cmp-observe-koin), [cmp-firebase-analytics](https://github.com/MobileByteLabs/KmpToolkit/wiki/cmp-firebase-analytics) |
+| Observability | [cmp-observe](https://github.com/MobileByteLabs/KmpToolkit/wiki/cmp-observe), [cmp-observe-koin](https://github.com/MobileByteLabs/KmpToolkit/wiki/cmp-observe-koin), [cmp-firebase](https://github.com/MobileByteLabs/KmpToolkit/wiki/cmp-firebase) |
 | Storage / IO | [cmp-clipboard](https://github.com/MobileByteLabs/KmpToolkit/wiki/cmp-clipboard), [cmp-pdf-generator](https://github.com/MobileByteLabs/KmpToolkit/wiki/cmp-pdf-generator) |
 | UI | [cmp-toast](https://github.com/MobileByteLabs/KmpToolkit/wiki/cmp-toast), [cmp-bubble](https://github.com/MobileByteLabs/KmpToolkit/wiki/cmp-bubble) |
 | Updates / config | [cmp-in-app-update](https://github.com/MobileByteLabs/KmpToolkit/wiki/cmp-in-app-update), [cmp-remote-config](https://github.com/MobileByteLabs/KmpToolkit/wiki/cmp-remote-config) |
