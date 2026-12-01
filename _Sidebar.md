@@ -88,11 +88,6 @@
 **Pdf Generator**
 - [Readme](https://github.com/MobileByteLabs/KmpToolkit/wiki/pdf-generator-README)
 
-**Remote Config**
-- [Claude Ai Setup](https://github.com/MobileByteLabs/KmpToolkit/wiki/remote-config-CLAUDE_AI_SETUP)
-- [Readme](https://github.com/MobileByteLabs/KmpToolkit/wiki/remote-config-README)
-- [Setup](https://github.com/MobileByteLabs/KmpToolkit/wiki/remote-config-SETUP)
-
 **Share**
 - [Claude Ai Setup](https://github.com/MobileByteLabs/KmpToolkit/wiki/share-CLAUDE_AI_SETUP)
 - [Readme](https://github.com/MobileByteLabs/KmpToolkit/wiki/share-README)
